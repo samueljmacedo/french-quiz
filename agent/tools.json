@@ -1,0 +1,29 @@
+[
+  {
+    "type": "client",
+    "name": "get_next_card",
+    "description": "Busca o próximo flashcard a revisar. Retorna JSON com done (bool), card_id, front (palavra em francês) e remaining_due. Se done for true, a sessão acabou.",
+    "expects_response": true,
+    "parameters": []
+  },
+  {
+    "type": "client",
+    "name": "submit_answer",
+    "description": "Envia a resposta do aluno para correção. Retorna correct (bool), expected (lista de traduções aceitas) e example (frase em francês, opcional).",
+    "expects_response": true,
+    "parameters": [
+      {
+        "name": "card_id",
+        "type": "number",
+        "description": "O card_id retornado por get_next_card",
+        "required": true
+      },
+      {
+        "name": "answer",
+        "type": "string",
+        "description": "Somente a tradução em português que o aluno falou. Vazio se o aluno não souber.",
+        "required": true
+      }
+    ]
+  }
+]
